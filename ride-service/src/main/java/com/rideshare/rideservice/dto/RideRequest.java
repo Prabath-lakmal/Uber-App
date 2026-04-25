@@ -10,27 +10,26 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-
 public class RideRequest {
 
     @NotBlank(message = "Rider Id is required")
     private String riderId;
 
-    @NotNull(message = "Pickup Latitude is required")
+    @NotNull(message = "Pickup latitude is required")
     private double pickupLatitude;
 
-    @NotNull(message = "Pickup Longitude is required")
+    @NotNull(message = "Pickup longitude is required")
     private double pickupLongitude;
 
     @NotNull(message = "Pickup Address is required")
     private String pickupAddress;
 
-    @NotNull(message = "Drop Latitude is required")
+    @NotNull(message = "Drop latitude is required")
     private double dropLatitude;
 
-    @NotNull(message = "Drop Longitude is required")
+    @NotNull(message = "Drop longitude is required")
     private double dropLongitude;
 
-    @NotNull(message = "Drop Address is required")
+    @NotNull(message = "Drop address is required")
     private String dropAddress;
 }

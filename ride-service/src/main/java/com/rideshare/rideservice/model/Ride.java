@@ -2,14 +2,12 @@ package com.rideshare.rideservice.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
-import java.time.LocalTime;
 
 @Entity
 @Table(name = "rides")
@@ -18,13 +16,14 @@ import java.time.LocalTime;
 @AllArgsConstructor
 
 public class Ride {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private String id;
 
+    // Who requested the ride
     @Column(nullable = false)
     private String riderId;
-
 
     private String driverId;
 
@@ -46,16 +45,16 @@ public class Ride {
     @Column(nullable = false)
     private String dropAddress;
 
-    //Ride status - track the life cycle
-    @Column(nullable = false)
+    //Ride status - tracks the lifecycle
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private RideStatus status;
 
-    //fare Details
+    // Fare Details
     private double estimatedFare;
     private double actualFare;
 
-    //Timestamps
+    // Timestamps
     @CreationTimestamp
     private LocalDateTime createdAt;
 

@@ -1,0 +1,10 @@
+### Login Request to retrieve a token
+POST http://localhost:8082/api/v1/locations/drivers/update
+Content-Type: application/json
+
+{
+    "driverId": "driver:2",
+    "latitude": 12.9800,
+    "longitude": 77.5800
+    }
+

@@ -16,24 +16,24 @@ import java.util.List;
 @RequestMapping("/api/v1/rides")
 @Slf4j
 @RequiredArgsConstructor
-
 public class RideController {
+
     private final RideService rideService;
 
-    //rider requested a new ride
+    // Rider requests a new ride
     @PostMapping("/request")
     public ResponseEntity<RideResponse> requestRide(
             @Valid @RequestBody RideRequest rideRequest){
 
-        log.info("Ride request receive from rider: {}", rideRequest.getRiderId());
+        log.info("Ride request received from rider: {}", rideRequest.getRiderId());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(rideService.requestRide(rideRequest));
     }
 
     @GetMapping("/{rideId}")
-    public ResponseEntity<RideResponse> getRiderById(
+    public ResponseEntity<RideResponse> getRideById(
             @PathVariable String rideId){
-        return ResponseEntity.ok(rideService.getRiderById(rideId));
+        return ResponseEntity.ok(rideService.getRideById(rideId));
     }
 
     @GetMapping("/rider/{riderId}")
@@ -42,7 +42,7 @@ public class RideController {
         return ResponseEntity.ok(rideService.getRidesByRider(riderId));
     }
 
-    //Driver Start the ride
+    // Driver starts the Ride
     @PutMapping("/{rideId}/start")
     public ResponseEntity<RideResponse> startRide(
             @PathVariable String rideId){
@@ -50,7 +50,7 @@ public class RideController {
     }
 
     @PutMapping("/{rideId}/complete")
-    public ResponseEntity<RideResponse> completRide(
+    public ResponseEntity<RideResponse> completeRide(
             @PathVariable String rideId){
         return ResponseEntity.ok(rideService.completeRide(rideId));
     }
@@ -60,4 +60,5 @@ public class RideController {
             @PathVariable String rideId){
         return ResponseEntity.ok(rideService.cancelRide(rideId));
     }
+
 }

@@ -1,11 +1,13 @@
 package com.rideshare.machingservice.dto;
-//Response received from location service
-//when querying for nearby driver
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Response received from Location Service
+ * When querying for nearby drivers.
+ */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

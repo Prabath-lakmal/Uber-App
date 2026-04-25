@@ -8,9 +8,8 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
-
+@NoArgsConstructor
 public class RideResponse {
 
     private String id;
@@ -22,7 +21,7 @@ public class RideResponse {
     private double dropLatitude;
     private double dropLongitude;
     private String dropAddress;
-    //Ride status - track the life cycle
+    //Ride status - tracks the lifecycle
     private RideStatus status;
     private double estimatedFare;
     private double actualFare;

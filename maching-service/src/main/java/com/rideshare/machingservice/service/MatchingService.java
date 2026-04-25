@@ -16,7 +16,6 @@ import java.util.Optional;
 @Service
 @Slf4j
 @RequiredArgsConstructor
-
 public class MatchingService {
 
     private final LocationServiceClient locationServiceClient;
@@ -26,36 +25,39 @@ public class MatchingService {
     private static final double DEFAULT_SEARCH_RADIUS_KM = 5.0;
 
     /**
-     * Main matching algorithm
-     * called when RideRequestedEvent is consumed from kafka
+     * Main matching alogorith
+     * Called when RideRequestedEvent is consumed from Kafka
+     * @param event
      *
-     * step1:
-     * Ask location service for nearby drivers
-     * */
+     * STEPS:
+     * 1. Ask Location Service for nearby drivers
+     * 2. Score each driver and pick the best one
+     */
+
     public void matchDriverForRide(RideRequestedEvent event){
+
         List<NearByDriverResponse> nearByDrivers = locationServiceClient.getNearByDrivers(
                 event.getPickupLatitude(),
                 event.getPickupLongitude(),
                 DEFAULT_SEARCH_RADIUS_KM
         );
 
-        if (nearByDrivers.isEmpty()){
+        if(nearByDrivers.isEmpty()){
             log.warn("No drivers found near ride");
             return;
         }
 
-        //Step2: Score each driver and pick the best one
-
+        // STEP 2: Score each driver and pick the best one
         Optional<NearByDriverResponse> bestDriver = findBestDriver(nearByDrivers);
 
-        if (bestDriver.isEmpty()){
-            log.warn("Could not find suitable driver for ride");
+        if(bestDriver.isEmpty()){
+            log.warn("could not find suitable driver for ride");
             return;
         }
 
         NearByDriverResponse assignedDriver = bestDriver.get();
 
-        //Step3: Published RideMatchedEvent to kafka
+        //STEP 3: Publish RideMatchedEvent to Kafka
         RideMatchedEvent matchedEvent = new RideMatchedEvent(
                 event.getRideId(),
                 event.getRiderId(),
@@ -70,32 +72,37 @@ public class MatchingService {
     }
 
     /**
-     * Driver scoring algorithm
+     * Driver Scoring algorithm
      *
      * Distance: 70%
      * Rating: 30%
-     * score = (1 / distance) + distanceWeight
-     * */
+     *
+     * Score = (1 / distance) * distanceWeight + rating * ratingWeight
+     *
+     * @param drivers
+     * @return
+     */
 
     private Optional<NearByDriverResponse> findBestDriver(
             List<NearByDriverResponse> drivers){
 
         double distanceWeight = 0.7;
-        double ratingWeight= 0.3;
+        double ratingWeight = 0.3;
 
         return drivers.stream()
                 .max(Comparator.comparingDouble(driver -> {
                     //Distance score: closer = higher score
-                    //Add 0.1 to avoid division by zero
+                    // Add 0.1 to avoid division by zero
                     double distanceScore = 1.0/(driver.getDistanceInKm() + 0.1);
 
-                    //Simulated rating between 4.0 and 5.0
-                    //In production: fetch from driver service
+                    // Simulated rating between 4.0 and 5.0
+                    // In production: fetch from Driver Service
 
                     double simulatedRating = 4.0 + Math.random();
 
                     //Final weighted score
-                    return (distanceScore * distanceWeight) + (simulatedRating * ratingWeight);
+                    return (distanceScore * distanceWeight)
+                            + (simulatedRating * ratingWeight);
                 }));
     }
 

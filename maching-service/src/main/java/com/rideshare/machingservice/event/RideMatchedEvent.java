@@ -1,15 +1,17 @@
 package com.rideshare.machingservice.event;
-//Event published to kafka topic ride.match
-//consumed by ride service to update ride with assigned driver
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+/**
+ * Event published to Kafka topic: ride.matched
+ * Consumed by Ride Service to update ride with assigned driver
+ */
 
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class RideMatchedEvent {
     private String rideId;
     private String riderId;

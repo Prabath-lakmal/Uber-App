@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 @FeignClient(name = "location-service", url = "${location.service.url}")
-
 public interface LocationServiceClient {
 
     @GetMapping("/api/v1/locations/drivers/nearby")
@@ -17,5 +16,4 @@ public interface LocationServiceClient {
             @RequestParam double longitude,
             @RequestParam double radius
     );
-
 }

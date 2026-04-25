@@ -5,19 +5,29 @@ spring:
   application:
     name: matching-service
 
-#Kafka consumer
-kafka:
-  bootstrap-servers: localhost:9092
-  consumer:
-    group-id: matching-service-group
-    auto-offset-reset: earliest
-    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-    value-deserializer: org.springframework.kafka.support.serialization.JsonDeserializer
-
-#kafka producer
-  producer:
-    key-serializer: org.apche.kafka.common.serialization.StringSerializer
-    value-serializer: org.springframework.kafka.support.serialization.JsonSerializer
+  #Kafka Consumer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: matching-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring:
+          json:
+            trusted:
+              packages: "*"
+            use:
+              type:
+                headers: false
+            value:
+              default:
+                type: com.rideshare.machingservice.event.RideRequestedEvent
+    #Kafka Producer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
 #Location Service URL
 location:

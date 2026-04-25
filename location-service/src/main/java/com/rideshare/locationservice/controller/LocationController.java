@@ -14,33 +14,32 @@ import java.util.List;
 @RequestMapping("/api/v1/locations")
 @Slf4j
 @RequiredArgsConstructor
-
 public class LocationController {
+
     private final LocationService locationService;
 
-    //driver call when available every 3 second
+    //driver phone calls this every 3 second
     @PostMapping("/drivers/update")
     public ResponseEntity<String> updateDriverLocation(
             @RequestBody DriverLocationRequest driverLocationRequest){
         locationService.updateDriverLocation(driverLocationRequest);
-        return ResponseEntity.ok("Driver location Updated!");
+        return ResponseEntity.ok("Driver Location updated");
     }
 
-    //matching service call when ride is requested
+    //Matching service calls this when ride is requested
     @GetMapping("/drivers/nearby")
     public ResponseEntity<List<NearByDriverResponse>> getNearByDrivers(
             @RequestParam double latitude,
             @RequestParam double longitude,
-            @RequestParam (defaultValue = "5.0")double radius){
+            @RequestParam (defaultValue = "5.0") double radius) {
 
         return ResponseEntity.ok(locationService.findNearByDrivers(latitude, longitude, radius));
     }
 
-    //call when driver goes offline
-    @DeleteMapping("/drivers/{driverId}")
-    public ResponseEntity<String> removeDriver(
-            @PathVariable String driverId){
-        locationService.removeDriver(driverId);
-        return ResponseEntity.ok("Driver Removed Successfully!");
+    // called when driver goes offline
+    @DeleteMapping("/drivers/{driverID}")
+    public ResponseEntity<String> removeDriver(@PathVariable String driverID){
+        locationService.removeDriver(driverID);
+        return ResponseEntity.ok("Driver removed successfully");
     }
 }

@@ -1,27 +1,29 @@
 package com.rideshare.rideservice.event;
 
-//Event published to kafka when ride is requested
-//Matching service consumes this event
-//Topic: ride.requested
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
+/**
+ * Event published to kafka when a ride is requested
+ * Matching service consumes this event
+ * TOPIC: ride.requested
+ */
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class RideRequestedEvent {
+
     private String rideId;
     private String riderId;
 
-    //pickup
+    //PICKUP
     private double pickupLatitude;
     private double pickupLongitude;
     private String pickupAddress;
 
-    //drop
+    //DROP
     private double dropLatitude;
     private double dropLongitude;
     private String dropAddress;
