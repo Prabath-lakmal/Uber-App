@@ -1,3 +1,32 @@
+#Application
+server:
+  port: 8084
 spring:
   application:
-    name: maching-service
+    name: matching-service
+
+#Kafka consumer
+kafka:
+  bootstrap-servers: localhost:9092
+  consumer:
+    group-id: matching-service-group
+    auto-offset-reset: earliest
+    key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    value-deserializer: org.springframework.kafka.support.serialization.JsonDeserializer
+
+#kafka producer
+  producer:
+    key-serializer: org.apche.kafka.common.serialization.StringSerializer
+    value-serializer: org.springframework.kafka.support.serialization.JsonSerializer
+
+#Location Service URL
+location:
+  service:
+    url: http://localhost:8082
+
+#Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
