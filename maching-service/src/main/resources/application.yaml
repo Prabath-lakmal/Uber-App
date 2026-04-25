@@ -30,3 +30,7 @@ management:
     web:
       exposure:
         include: health, info
+
+#  autoconfigure:
+#    exclude:
+#      - org.springframework.cloud.autoconfigure.LifecycleMvcEndpointAutoConfiguration

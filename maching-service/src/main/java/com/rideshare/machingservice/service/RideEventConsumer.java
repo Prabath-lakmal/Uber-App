@@ -15,7 +15,6 @@ public class RideEventConsumer {
     /**
      * Listen to ride.requested kafka topic
      * Triggered every time ride service published a new ride request
-     *
      * flow:
      * Ride Service -> kafka (ride.requested) -> this consumer -> MatchingService
      * */

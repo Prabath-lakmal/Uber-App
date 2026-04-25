@@ -2,7 +2,8 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
-      <profile name="Annotation profile for ride-service" enabled="true">
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Annotation profile for matching-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -12,6 +13,7 @@
         <module name="maching-service" />
         <module name="ride-service" />
         <module name="location-service" />
+        <module name="matching-service" />
       </profile>
     </annotationProcessing>
   </component>
@@ -19,6 +21,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="location-service" options="-parameters" />
       <module name="maching-service" options="-parameters" />
+      <module name="matching-service" options="-parameters" />
       <module name="ride-service" options="-parameters" />
     </option>
   </component>
